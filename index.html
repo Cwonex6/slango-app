@@ -1,808 +1,525 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>English Mini App</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>English Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #fdf6f0;
+    --bg-soft: #fff9f5;
+    --card: #ffffff;
+    --text: #3d3530;
+    --text-soft: #8a7f78;
+    --accent: #ff9a76;
+    --accent-2: #7cc6b5;
+    --accent-3: #f7b7d2;
+    --shadow: 0 8px 24px rgba(180, 150, 130, 0.12);
+    --shadow-sm: 0 4px 12px rgba(180, 150, 130, 0.10);
+    --radius: 20px;
+    --radius-sm: 14px;
+  }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: #0d0d0d;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            user-select: none;
-        }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-        /* Header */
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 18px;
-            background: #151515;
-            border-bottom: 1px solid #222;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+  body {
+    background: linear-gradient(160deg, #fdf6f0 0%, #fef1e8 40%, #f7f0fb 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding-bottom: 84px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+  .screen {
+    display: none;
+    padding: 22px 18px 10px;
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: block; }
 
-        .avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #1e3a1e, #0d1f0d);
-            border: 2px solid #39ff14;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 16px;
-            color: #39ff14;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+  /* ===== Header ===== */
+  .page-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
 
-        .username {
-            font-size: 15px;
-            font-weight: 600;
-            color: #eee;
-            max-width: 120px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+  /* ===== Cards ===== */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:active { transform: scale(0.99); }
 
-        .stats {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+  .word-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
 
-        .stat {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 14px;
-            font-weight: 700;
-        }
+  .word-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ffe4d6, #ffd4e2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
 
-        .stat.fire {
-            color: #ff6b35;
-        }
+  .word {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .word-trans {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
 
-        .stat.hearts {
-            color: #ff4b6e;
-        }
+  /* ===== Inputs ===== */
+  input[type="text"] {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid #f0e6dd;
+    background: #fdf8f4;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 11px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    font-weight: 500;
+  }
+  input[type="text"]::placeholder { color: #c4b8ae; }
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 154, 118, 0.15);
+  }
 
-        .stat .emoji {
-            font-size: 18px;
-        }
+  /* ===== Buttons ===== */
+  button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #ff9a76, #ff7f66);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 5px 14px rgba(255, 127, 102, 0.32);
+    letter-spacing: 0.2px;
+  }
+  button:active {
+    transform: translateY(2px) scale(0.99);
+    box-shadow: 0 2px 7px rgba(255, 127, 102, 0.32);
+  }
+  button.secondary {
+    background: #fff;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    border: 1.5px solid #f0e6dd;
+  }
 
-        /* Main content */
-        .main {
-            flex: 1;
-            padding: 20px 16px 90px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .tab-content.active {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Lessons tab */
-        .lesson-card {
-            background: #1a1a1a;
-            border-radius: 20px;
-            padding: 24px;
-            border: 1px solid #2a2a2a;
-            box-shadow: 0 8px 32px rgba(57, 255, 20, 0.06);
-            margin-bottom: 16px;
-        }
-
-        .lesson-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #39ff14;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .word {
-            font-size: 32px;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 6px;
-            letter-spacing: -0.5px;
-        }
-
-        .word-transcription {
-            font-size: 15px;
-            color: #888;
-            margin-bottom: 18px;
-            font-style: italic;
-        }
-
-
-.word-translation {
-            font-size: 18px;
-            color: #39ff14;
-            font-weight: 600;
-            margin-bottom: 20px;
-            min-height: 27px;
-            transition: opacity 0.2s;
-        }
-
-        .word-translation.hidden {
-            opacity: 0;
-        }
-
-        .input-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
-        .input-group input {
-            flex: 1;
-            background: #111;
-            border: 1.5px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 14px 16px;
-            font-size: 16px;
-            color: #fff;
-            outline: none;
-            transition: border-color 0.2s;
-            font-family: inherit;
-        }
-
-        .input-group input:focus {
-            border-color: #39ff14;
-        }
-
-        .input-group input::placeholder {
-            color: #555;
-        }
-
-        .btn {
-            background: #39ff14;
-            color: #0d0d0d;
-            border: none;
-            border-radius: 12px;
-            padding: 14px 20px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
-            font-family: inherit;
-            white-space: nowrap;
-        }
-
-        .btn:active {
-            transform: scale(0.96);
-        }
-
-        .btn:disabled {
-            opacity: 0.4;
-            cursor: default;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1.5px solid #39ff14;
-            color: #39ff14;
-        }
-
-        .btn-outline:active {
-            background: rgba(57, 255, 20, 0.1);
-        }
-
-        .feedback {
-            font-size: 15px;
-            font-weight: 600;
-            min-height: 22px;
-            margin-bottom: 12px;
-            transition: opacity 0.2s;
-        }
-
-        .feedback.correct { color: #39ff14; }
-        .feedback.wrong { color: #ff4b6e; }
-        .feedback.hidden { opacity: 0; }
-
-        .lesson-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .lesson-actions .btn {
-            flex: 1;
-        }
-
-        /* AI Chat tab */
-        .chat-container {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            gap: 12px;
-        }
-
-        .chat-messages {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding: 4px 0;
-        }
-
-        .message {
-            max-width: 82%;
-            padding: 12px 16px;
-            border-radius: 18px;
-            font-size: 15px;
-            line-height: 1.45;
-            animation: fadeIn 0.2s ease;
-            word-wrap: break-word;
-        }
-
-        .message.bot {
-            background: #1e1e1e;
-            border: 1px solid #2a2a2a;
-            align-self: flex-start;
-            border-bottom-left-radius: 6px;
-        }
-
-        .message.user {
-            background: #39ff14;
-            color: #0d0d0d;
-            align-self: flex-end;
-            border-bottom-right-radius: 6px;
-            font-weight: 600;
-        }
-
-        .chat-input-row {
-            display: flex;
-            gap: 10px;
-            padding-top: 8px;
-            border-top: 1px solid #222;
-        }
-
-        .chat-input-row input {
-            flex: 1;
-            background: #111;
-            border: 1.5px solid #2a2a2a;
-            border-radius: 24px;
-            padding: 12px 18px;
-            font-size: 15px;
-            color: #fff;
-            outline: none;
-            font-family: inherit;
-        }
-
-        .chat-input-row input:focus {
-            border-color: #39ff14;
-        }
-
-        .chat-input-row button {
-            background: #39ff14;
-            color: #0d0d0d;
-            border: none;
-            border-radius: 50%;
-            width: 46px;
-            height: 46px;
-            font-size: 20px;
+  /* ===== Feedback ===== */
+  .feedback {
+    margin-top: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 20px;
+    tr
 
 
-cursor: pointer;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.1s;
-        }
+ansition: opacity 0.25s ease;
+  }
+  .feedback.ok { color: #4fb386; }
+  .feedback.err { color: #e97a8a; }
 
-        .chat-input-row button:active {
-            transform: scale(0.92);
-        }
+  /* ===== Chat ===== */
+  .chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 6px 0;
+    min-height: 220px;
+  }
+  .msg {
+    max-width: 84%;
+    padding: 11px 15px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    word-wrap: break-word;
+    animation: popIn 0.25s ease;
+    font-weight: 500;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #ffb08e, #ff9376);
+    color: #fff;
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 4px 12px rgba(255, 147, 118, 0.28);
+  }
+  .msg.bot {
+    align-self: flex-start;
+    background: #fff;
+    color: var(--text);
+    border-bottom-left-radius: 6px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(240, 230, 221, 0.7);
+  }
 
-        /* Translator tab */
-        .translator-container {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+  .chat-row {
+    display: flex;
+    gap: 9px;
+    align-items: stretch;
+  }
+  .chat-row input {
+    margin-bottom: 0;
+    flex: 1;
+  }
+  .chat-row button {
+    width: 56px;
+    padding: 0;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
 
-        .translator-textarea {
-            width: 100%;
-            min-height: 130px;
-            background: #111;
-            border: 1.5px solid #2a2a2a;
-            border-radius: 16px;
-            padding: 16px;
-            font-size: 16px;
-            color: #fff;
-            outline: none;
-            resize: vertical;
-            font-family: inherit;
-            line-height: 1.5;
-        }
+  /* ===== Translator ===== */
+  .result-box {
+    margin-top: 14px;
+    padding: 16px;
+    background: linear-gradient(135deg, #f0faf7, #eef7fb);
+    border: 1.5px solid #d6ece5;
+    border-radius: var(--radius-sm);
+    min-height: 56px;
+    font-size: 16px;
+    color: #3d8b7a;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    transition: all 0.25s ease;
+    line-height: 1.4;
+  }
+  .result-box.empty {
+    color: #b8b0a8;
+    font-weight: 500;
+    font-size: 14px;
+  }
 
-        .translator-textarea:focus {
-            border-color: #39ff14;
-        }
-
-        .translator-textarea::placeholder {
-            color: #555;
-        }
-
-        .result-box {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 16px;
-            padding: 18px;
-            font-size: 15px;
-            line-height: 1.6;
-            color: #ddd;
-            min-height: 60px;
-            display: none;
-        }
-
-        .result-box.visible {
-            display: block;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .result-box .highlight {
-            color: #39ff14;
-            font-weight: 700;
-        }
-
-        /* Bottom tabs */
-        .bottom-tabs {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            display: flex;
-            background: #151515;
-            border-top: 1px solid #222;
-            padding: 8px 0;
-            padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-            z-index: 100;
-        }
-
-        .tab-btn {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-            padding: 8px 0;
-            background: none;
-            border: none;
-            color: #666;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: color 0.2s;
-            font-family: inherit;
-        }
-
-        .tab-btn .icon {
-            font-size: 22px;
-            transition: transform 0.2s;
-        }
-
-        .tab-btn.active {
-            color: #39ff14;
-        }
-
-        .tab-btn.active .icon {
-            transform: scale(1.1);
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 0;
-            height: 0;
-        }
-
-        /* Disable pull-to-refresh */
-        body {
-            overscroll-behavior-y: none;
-        }
-    </style>
+  /* ===== Nav ===== */
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    background: rgba(255, 252, 249, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(240, 230, 221, 0.8);
+    padding: 8px 6px 12px;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(180, 150, 130, 0.08);
+  }
+  .nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #b3a89f;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s ease, transform 0.15s ease;
+    border-radius: 12px;
+    letter-spacing: 0.2px;
+  }
+  .nav-btn:active {
+    transform: none;
+    box-shadow: none;
+  }
+  .nav-btn .icon {
+    font-size: 22px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+  .nav-btn.active {
+    color: var(--accent);
+  }
+  .nav-btn.active .icon {
+    transform: scale(1.12);
+  }
+</style>
 </head>
 <body>
 
-    <!-- Header -->
-    <div class="header">
-        <div class="user-info">
-            <div class="avatar" id="avatar">?</div>
-            <div class="username" id="username">Гость</div>
-        </div>
-        <div class="stats">
-            <div class="stat fire">
-                <span class="emoji">🔥</span>
-                <span id="streak">0</span>
-            </div>
-            <div class="stat hearts">
-                <span class="emoji">❤️</span>
-                <span id="hearts">5</span>
-            </div>
-        </div>
+<!-- Экран: Уроки -->
+<div id="screen-lessons" class="screen active">
+  <div class="page-title">Уроки 📖</div>
+  <div class="page-subtitle">Проверь свои знания английских слов</div>
+
+  <div class="card">
+    <div class="word-row">
+      <div class="word-badge">🍎</div>
+      <div class="word">Apple</div>
     </div>
+    <div class="word-trans">Как переводится на русский?</div>
+    <input type="text" id="q1" placeholder="Введи перевод...">
+    <button onclick="checkAnswer(1)">Проверить</button>
+    <div class="feedback" id="fb1"></div>
+  </div>
 
-    <!-- Main -->
-    <div class="main" id="main">
-
-        <!-- Lessons Tab -->
-        <div class="tab-content active" id="tab-lessons">
-            <div class="lesson-card" id="lessonCard">
-                <div class="lesson-label" id="lessonLabel">Урок 1 · Слово</div>
-                <div class="word" id="wordDisplay">serendipity</div>
-                <div class="word-transcription" id="transcription">/ˌserənˈdipəti/</div>
-                <div class="word-translation hidden" id="translation">счастливая случайность</div>
-                <div class="input-group">
-                    <input type="text
-
-
-" id="answerInput" placeholder="Введите перевод..." autocomplete="off" autocapitalize="off">
-                    <button class="btn" id="checkBtn">Проверить</button>
-                </div>
-                <div class="feedback hidden" id="feedback"></div>
-                <div class="lesson-actions">
-                    <button class="btn btn-outline" id="showAnswerBtn">Показать</button>
-                    <button class="btn btn-outline" id="nextBtn">Дальше →</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- AI Chat Tab -->
-        <div class="tab-content" id="tab-chat">
-            <div class="chat-container">
-                <div class="chat-messages" id="chatMessages">
-                    <div class="message bot">Привет! Я твой ИИ-репетитор английского 🎓 Напиши мне что-нибудь, и я отвечу!</div>
-                </div>
-                <div class="chat-input-row">
-                    <input type="text" id="chatInput" placeholder="Напиши сообщение..." autocomplete="off">
-                    <button id="chatSendBtn">➤</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Translator Tab -->
-        <div class="tab-content" id="tab-translator">
-            <div class="translator-container">
-                <textarea class="translator-textarea" id="translatorInput" placeholder="Вставь текст или сленг на английском..."></textarea>
-                <button class="btn" id="translateBtn">Разобрать сленг и контекст</button>
-                <div class="result-box" id="translatorResult"></div>
-            </div>
-        </div>
-
+  <div class="card">
+    <div class="word-row">
+      <div class="word-badge">🐶</div>
+      <div class="word">Dog</div>
     </div>
+    <div class="word-trans">Как переводится на русский?</div>
+    <input type="text" id="q2" placeholder="Введи перевод...">
+    <button onclick="checkAnswer(2)">Проверить</button>
+    <div class="feedback" id="fb2"></div>
+  </div>
 
-    <!-- Bottom Tabs -->
-    <div class="bottom-tabs">
-        <button class="tab-btn active" data-tab="lessons">
-            <span class="icon">📚</span>
-            <span>Уроки</span>
-        </button>
-        <button class="tab-btn" data-tab="chat">
-            <span class="icon">💬</span>
-            <span>ИИ-Чат</span>
-        </button>
-        <button class="tab-btn" data-tab="translator">
-            <span class="icon">🌐</span>
-            <span>Переводчик</span>
-        </button>
+  <div class="card">
+    <div class="word-row">
+      <div class="word-badge">📚</div>
+      <div class="word">Book</div>
     </div>
-
-    <script>
-        // Telegram WebApp init
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
-
-        // User data
-        const user = tg.initDataUnsafe?.user;
-        const avatarEl = document.getElementById('avatar');
-        const usernameEl = document.getElementById('username');
-
-        if (user) {
-            usernameEl.textContent = user.first_name || 'User';
-            if (user.photo_url) {
-                avatarEl.innerHTML = `<img src="${user.photo_url}" alt="avatar">`;
-            } else {
-                avatarEl.textContent = (user.first_name || 'U')[0].toUpperCase();
-            }
-        } else {
-            avatarEl.textContent = 'G';
-            usernameEl.textContent = 'Гость';
-        }
-
-        // Stats
-        let streak = 3;
-        let hearts = 5;
-        const streakEl = document.getElementById('streak');
-        const heartsEl = document.getElementById('hearts');
-
-        function updateStats() {
-            streakEl.textContent = streak;
-            heartsEl.textContent = hearts;
-        }
-        updateStats();
-
-        // Haptic helper
-        function haptic(type) {
-            try {
-                if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
-                else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
-                else if (type === 'light') tg.HapticFeedback.impactOccurred('light');
-                else if (type === 'medium') tg.HapticFeedback.impactOccurred('medium');
-            } catch (e) { /* ignore */ }
-        }
-
-        // Tab switching
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
-
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tab = btn.dataset.tab;
-                tabB
+    <div class="word-trans">Как переводится на русский?</div>
 
 
-tns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                tabContents.forEach(c => c.classList.remove('active'));
-                document.getElementById('tab-' + tab).classList.add('active');
-                haptic('light');
-            });
-        });
+<input type="text" id="q3" placeholder="Введи перевод...">
+    <button onclick="checkAnswer(3)">Проверить</button>
+    <div class="feedback" id="fb3"></div>
+  </div>
+</div>
 
-        // ===== LESSONS =====
-        const words = [
-            { en: 'serendipity', tr: '/ˌserənˈdipəti/', ru: 'счастливая случайность' },
-            { en: 'ephemeral', tr: '/ɪˈfem(ə)rəl/', ru: 'мимолётный' },
-            { en: 'resilient', tr: '/rɪˈzɪliənt/', ru: 'стойкий' },
-            { en: 'eloquent', tr: '/ˈeləkwənt/', ru: 'красноречивый' },
-            { en: 'ubiquitous', tr: '/juːˈbɪkwɪtəs/', ru: 'вездесущий' },
-            { en: 'pragmatic', tr: '/præɡˈmætɪk/', ru: 'практичный' },
-            { en: 'ambiguous', tr: '/æmˈbɪɡjuəs/', ru: 'двусмысленный' },
-        ];
+<!-- Экран: ИИ-Чат -->
+<div id="screen-chat" class="screen">
+  <div class="page-title">ИИ-Чат 💬</div>
+  <div class="page-subtitle">Пообщайся с умным помощником</div>
 
-        let currentWordIndex = 0;
-        let answered = false;
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot">Привет! 👋 Я помогу тебе учить английский. Напиши мне что-нибудь!</div>
+  </div>
 
-        const wordDisplay = document.getElementById('wordDisplay');
-        const transcriptionEl = document.getElementById('transcription');
-        const translationEl = document.getElementById('translation');
-        const answerInput = document.getElementById('answerInput');
-        const checkBtn = document.getElementById('checkBtn');
-        const feedbackEl = document.getElementById('feedback');
-        const showAnswerBtn = document.getElementById('showAnswerBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const lessonLabel = document.getElementById('lessonLabel');
+  <div class="chat-row">
+    <input type="text" id="chatInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
 
-        function loadWord() {
-            const w = words[currentWordIndex];
-            wordDisplay.textContent = w.en;
-            transcriptionEl.textContent = w.tr;
-            translationEl.textContent = w.ru;
-            translationEl.classList.add('hidden');
-            answerInput.value = '';
-            feedbackEl.classList.add('hidden');
-            feedbackEl.className = 'feedback hidden';
-            answered = false;
-            checkBtn.disabled = false;
-            lessonLabel.textContent = `Урок ${currentWordIndex + 1} · Слово`;
-        }
+<!-- Экран: Переводчик -->
+<div id="screen-translate" class="screen">
+  <div class="page-title">Переводчик 🌍</div>
+  <div class="page-subtitle">Узнай перевод английского слова</div>
 
-        function normalize(s) {
-            return s.trim().toLowerCase().replace(/ё/g, 'е');
-        }
+  <div class="card">
+    <div class="word-trans">Английское слово</div>
+    <input type="text" id="transInput" placeholder="Например: hello" onkeydown="if(event.key==='Enter')translateWord()">
+    <button onclick="translateWord()">Перевести</button>
+    <div class="result-box empty" id="transResult">Здесь появится перевод...</div>
+  </div>
+</div>
 
-        checkBtn.addEventListener('click', () => {
-            if (answered) return;
-            const userAnswer = normalize(answerInput.value);
-            if (!userAnswer) return;
-            const correct = normalize(words[currentWordIndex].ru);
-            // Allow partial match (e.g. "случайность" instead of full phrase)
-            const isCorrect = userAnswer === correct || correct.includes(userAnswer) || userAnswer.includes(correct.split(' ')[0]);
+<!-- Навигация -->
+<div class="nav">
+  <button class="nav-btn active" onclick="switchScreen('lessons', this)">
+    <span class="icon">📚</span> Уроки
+  </button>
+  <button class="nav-btn" onclick="switchScreen('chat', this)">
+    <span class="icon">💬</span> ИИ-Чат
+  </button>
+  <button class="nav-btn" onclick="switchScreen('translate', this)">
+    <span class="icon">🌍</span> Переводчик
+  </button>
+</div>
 
-            feedbackEl.classList.remove('hidden');
-            if (isCorrect) {
-                feedbackEl.textContent = '✅ Верно! Отличная работа!';
-                feedbackEl.className = 'feedback correct';
-                translationEl.classList.remove('hidden');
-                streak++;
-                updateStats();
-                haptic('success');
-                answered = true;
-                checkBtn.disabled = true;
-            } else {
-                feedbackEl.textContent = '❌ Не совсем. Попробуй ещё раз!';
-                feedbackEl.className = 'feedback wrong';
-                hearts = Math.max(0, hearts - 1);
-                updateStats();
-                haptic('error');
-                if (hearts === 0) {
-                    feedbackEl.textContent = '💔 Сердечки закончились! Нажми «Показать» или «Дальше».';
-                }
-            }
-        });
-
-        answerInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') checkBtn.click();
-        });
-
-        showAnswerBtn.addEventListener('click', () => {
-            translationEl.classList.remove('hidden');
-            feedbackEl.classList.add('hidden');
-            answered = true;
-            checkBtn.disabled = true;
-            haptic('light');
-        });
-
-        nextBtn.addEventListene
-
-
-r('click', () => {
-            currentWordIndex = (currentWordIndex + 1) % words.length;
-            loadWord();
-            haptic('light');
-        });
-
-        loadWord();
-
-        // ===== AI CHAT =====
-        const chatMessages = document.getElementById('chatMessages');
-        const chatInput = document.getElementById('chatInput');
-        const chatSendBtn = document.getElementById('chatSendBtn');
-
-        const botReplies = [
-            'Отличный вопрос! В английском это называется "phrasal verb".',
-            'Попробуй использовать это слово в предложении — я проверю!',
-            'Кстати, "break a leg" — это не про травму, а пожелание удачи! 😄',
-            'Ты молодец! Продолжай в том же духе.',
-            'Запомни: "I am looking forward to seeing you" — после "to" здесь герундий.',
-            'Хочешь потренировать произношение? Напиши слово, и я подскажу транскрипцию.',
-            'В разговорной речи часто говорят "gonna" вместо "going to".',
-        ];
-
-        function addMessage(text, sender) {
-            const div = document.createElement('div');
-            div.className = 'message ' + sender;
-            div.textContent = text;
-            chatMessages.appendChild(div);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function sendChat() {
-            const text = chatInput.value.trim();
-            if (!text) return;
-            addMessage(text, 'user');
-            chatInput.value = '';
-            haptic('light');
-
-            // Simulate typing delay
-            setTimeout(() => {
-                const reply = botReplies[Math.floor(Math.random() * botReplies.length)];
-                addMessage(reply, 'bot');
-                haptic('light');
-            }, 600 + Math.random() * 500);
-        }
-
-        chatSendBtn.addEventListener('click', sendChat);
-        chatInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') sendChat();
-        });
-
-        // ===== TRANSLATOR =====
-        const translatorInput = document.getElementById('translatorInput');
-        const translateBtn = document.getElementById('translateBtn');
-        const translatorResult = document.getElementById('translatorResult');
-
-        const slangExamples = {
-            'ghost': 'перестать отвечать на сообщения (внезапно исчезнуть)',
-            'bae': 'возлюбленный / вторая половинка',
-            'lit': 'крутой, отличный, супер',
-            'flex': 'хвастаться чем-то',
-            'salty': 'обиженный, злой',
-            'sus': 'подозрительный',
-            'cap': 'врать / ложь',
-            'bet': 'хорошо, договорились',
-            'no cap': 'без вранья, честно',
-            'lowkey': 'втайне, слегка',
-            'highkey': 'открыто, сильно',
-            'fomo': 'страх упустить возможность',
-        };
-
-        translateBtn.addEventListener('click', () => {
-            const text = translatorInput.value.trim().toLowerCase();
-            if (!text) return;
-            haptic('medium');
-
-            let result = '';
-            const found = [];
-
-            for (const [slang, meaning] of Object.entries(slangExamples)) {
-                if (text.includes(slang)) {
-                    found.push({ slang, meaning });
-                }
-            }
-
-            if (found.length > 0) {
-                result = '<span class="highlight">Найден сленг:</span>
-';
-                found.forEach(f => {
-                    result += `• <span class="highlight">${f.slang}</span> — ${f.meaning}
-`;
-                });
-            } else {
-                result = '<span class="highlight">Сленг не обнаружен.</span>
-';
-            }
-
-            result += '
-<span class="highlight">Контекст:</span>
-';
-            result += 'Это выражение часто используется в неформальной переписке и социальных сетях. ';
-            result += 'В официальной речи лучше использовать нейтральные аналоги.';
-
-            translatorResult.innerHTML = result;
-            translatorResult.classList.add('visible');
-
-
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.Telegram && Telegram.WebApp) {
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+  }
 });
 
-        // Prevent input zoom on iOS
-        document.querySelectorAll('input, textarea').forEach(el => {
-            el.addEventListener('focus', () => {
-                el.style.fontSize = '16px';
-            });
-        });
+function haptic(type) {
+  try {
+    if (window.Telegram && Telegram.WebApp && Telegram.WebApp.HapticFeedback) {
+      Telegram.WebApp.HapticFeedback.impactOccurred(type || 'light');
+    }
+  } catch (e) {}
+}
 
-        // Smooth scroll behavior
-        document.getElementById('main').style.scrollBehavior = 'smooth';
-    </script>
+function switchScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(function (s) {
+    s.classList.remove('active');
+  });
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(function (b) {
+    b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+  haptic('light');
+}
+
+var answers = { 1: 'яблоко', 2: 'собака', 3: 'книга' };
+
+function checkAnswer(n) {
+  var input = document.getElementById('q' + n);
+  var fb = document.getElementById('fb' + n);
+  var val = input.value.trim().toLowerCase();
+  if (!val) {
+    fb.textContent = 'Введи ответ 😊';
+    fb.className = 'feedback err';
+    haptic('rigid');
+    return;
+  }
+  if (val === answers[n]) {
+    fb.textContent = '✅ Правильно! Молодец!';
+    fb.className = 'feedback ok';
+    haptic('light');
+  } else {
+    fb.textContent = '❌ Неверно. Правильно: ' + answers[n];
+    fb.className = 'feedback err';
+    haptic('rigid');
+  }
+}
+
+function sendMessage() {
+  var input = document.getElementById('chatInput');
+  var text = input.value.trim();
+  if (!text) return;
+  var box = document.getElementById('chatBox');
+
+  var userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.textContent = text;
+  box.appendChild(userMsg);
+  input.value = '';
+  haptic('light');
+  box.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+  setTimeout(function () {
+    var botMsg = document.createElement('div');
+    botMsg.className = 'msg bot';
+    botMsg.textContent = getBotReply(text);
+    box.appendChild(botMsg);
+    haptic('light');
+  }, 500);
+}
+
+function getBotReply(text) {
+  var t = text.toLowerCase();
+  if (t.indexOf('hello') !== -1 || t.indexOf('hi') !== -1 || t.indexOf('привет') !== -1) {
+    return 'Hello! Great to see you! Let\'s learn English together 🚀';
+  }
+  if (t.indexOf('apple') !== -1) return 'Apple — это «яблоко» 🍎';
+  if (t.indexOf('dog') !== -1) return 'Dog — это «собака» 🐶';
+
+
+if (t.indexOf('book') !== -1) return 'Book — это «книга» 📖';
+  if (t.indexOf('?') !== -1) return 'Хороший вопрос! Попробуй спросить перевод слова на вкладке «Переводчик» 🌍';
+  return 'Отличная практика! Продолжай в том же духе 💪';
+}
+
+var dictionary = {
+  hello: 'привет',
+  apple: 'яблоко',
+  dog: 'собака',
+  book: 'книга',
+  cat: 'кошка',
+  water: 'вода',
+  love: 'любовь',
+  friend: 'друг',
+  school: 'школа',
+  house: 'дом',
+  car: 'машина',
+  sun: 'солнце',
+  moon: 'луна',
+  tree: 'дерево',
+  flower: 'цветок',
+  night: 'ночь',
+  day: 'день',
+  happy: 'счастливый',
+  smile: 'улыбка',
+  dream: 'мечта'
+};
+
+function translateWord() {
+  var input = document.getElementById('transInput');
+  var res = document.getElementById('transResult');
+  var word = input.value.trim().toLowerCase();
+  if (!word) {
+    res.textContent = 'Введи слово...';
+    res.className = 'result-box';
+    haptic('rigid');
+    return;
+  }
+  haptic('light');
+  if (dictionary[word]) {
+    res.textContent = word + ' → ' + dictionary[word];
+    res.className = 'result-box';
+  } else {
+    res.textContent = word + ' → (в демо-словаре нет этого слова, но ты молодец!)';
+    res.className = 'result-box';
+  }
+}
+</script>
 </body>
 </html>
+
+
+
+
+
