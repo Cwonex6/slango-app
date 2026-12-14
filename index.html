@@ -51,6 +51,124 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* ===== Level / XP bar ===== */
+  .level-bar {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+  .level-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+  }
+  .level-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: 0.2px;
+  }
+  .level-name b {
+    color: var(--accent);
+    font-size: 15px;
+  }
+  .xp-counter {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+  .xp-track {
+    height: 12px;
+    background: #f6ede6;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(180, 150, 130, 0.18);
+  }
+  .xp-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffb08e, #ff9a76, #ff7f66);
+    border-radius: 999px;
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    box-shadow: 0 0 12px rgba(255, 154, 118, 0.55);
+  }
+  .xp-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: shine 2.2s linear infinite;
+    border-radius: 999px;
+  }
+  @keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* ===== Streak ===== */
+  .streak-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #fff4ec, #ffe8ef);
+    border: 1.5px solid #ffe0cf;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease;
+  }
+  .streak-bar.bump { animation: bump 0.5s ease; }
+  @keyframes bump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  .streak-flame {
+    font-size: 26px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(255, 154, 118, 0.5));
+  }
+  .streak-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .streak-count {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+  .streak-count span { color: var(--accent); font-size: 19px; }
+  .streak-sub {
+    font-size: 11.5px;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .streak-dots { display: flex; gap: 5px; }
+  .streak-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffe0cf;
+    transition:
+
+
+background 0.3s ease, transform 0.3s ease;
+  }
+  .streak-dot.filled {
+    background: linear-gradient(135deg, #ff9a76, #ff7f66);
+    transform: scale(1.1);
+  }
+
   /* ===== Header ===== */
   .page-title {
     font-size: 26px;
@@ -164,10 +282,7 @@
     font-size: 14px;
     font-weight: 700;
     min-height: 20px;
-    tr
-
-
-ansition: opacity 0.25s ease;
+    transition: opacity 0.25s ease;
   }
   .feedback.ok { color: #4fb386; }
   .feedback.err { color: #e97a8a; }
@@ -216,13 +331,13 @@ ansition: opacity 0.25s ease;
     gap: 9px;
     align-items: stretch;
   }
-  .chat-row input {
-    margin-bottom: 0;
-    flex: 1;
-  }
+  .chat-row input { margin-bottom: 0; flex: 1; }
   .chat-row button {
     width: 56px;
-    padding: 0;
+    pa
+
+
+dding: 0;
     font-size: 18px;
     display: flex;
     align-items: center;
@@ -252,13 +367,153 @@ ansition: opacity 0.25s ease;
     font-size: 14px;
   }
 
+  /* ===== Sprint ===== */
+  .sprint-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .sprint-timer {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .sprint-timer.warn { color: #e97a8a; animation: pulse 0.6s ease infinite alternate; }
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+  .sprint-score {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+  }
+  .sprint-score b { color: var(--accent); }
+
+  .sprint-word-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px 18px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .sprint-word-card.flash-ok {
+    background: #e9f9ef;
+    animation: flashOk 0.35s ease;
+  }
+  .sprint-word-card.flash-err {
+    background: #ffe9ec;
+    animation: flashErr 0.35s ease;
+  }
+  @keyframes flashOk {
+    0% { transform: scale(0.96); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+  @keyframes flashErr {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+  }
+  .sprint-word {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .sprint-hint {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .sprint-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sprint-opt {
+    background: #fff;
+    color: var(--text);
+    border: 1.5px solid #f0e6dd;
+    border-radius: var(--radius-sm);
+    padding: 15px 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .sprint-opt:active {
+    transform: scale(0.96);
+    box-shadow: var(--shadow-sm);
+  }
+  .sprint-opt.correct {
+    background: #d7f5e3;
+    border-color: #4fb386;
+    color: #2e7d5b;
+  }
+  .sprint-opt.wrong {
+    background: #ffd8dd;
+    border-color: #e97a8a;
+    color: #b14a5c;
+  }
+
+  .sprint-result {
+    text-align: center;
+    padding: 24px 18px;
+    background: linear-gradient(135deg, #fff4ec, #ffe8ef);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid #ffe0cf;
+    margin-bottom: 16px;
+  }
+  .sprint-result .big {
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .sprint-result .label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+  .sprint-result .record {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 12px;
+  }
+  .sprint-result .record span { color: var(--accent); }
+
   /* ===== Nav ===== */
   .nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    display: flex;
+    displa
+
+
+y: flex;
     background: rgba(255, 252, 249, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -284,20 +539,82 @@ ansition: opacity 0.25s ease;
     border-radius: 12px;
     letter-spacing: 0.2px;
   }
-  .nav-btn:active {
-    transform: none;
-    box-shadow: none;
-  }
+  .nav-btn:active { transform: none; box-shadow: none; }
   .nav-btn .icon {
     font-size: 22px;
     line-height: 1;
     transition: transform 0.2s ease;
   }
-  .nav-btn.active {
-    color: var(--accent);
+  .nav-btn.active { color: var(--accent); }
+  .nav-btn.active .icon { transform: scale(1.12); }
+
+  /* ===== Level-up popup ===== */
+  .levelup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 53, 48, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 24px;
   }
-  .nav-btn.active .icon {
-    transform: scale(1.12);
+  .levelup-overlay.show { display: flex; }
+  .levelup-box {
+    background: linear-gradient(160deg, #fff9f5, #fff0f6);
+    border-radius: 28px;
+    padding: 32px 26px 26px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(180, 150, 130, 0.35);
+    border: 1.5px solid #ffe0cf;
+    max-width: 320px;
+    width: 100%;
+    animation: levelupPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes levelupPop {
+    0% { opacity: 0; transform: scale(0.6) translateY(30px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .levelup-emoji {
+    font-size: 56px;
+    line-height: 1;
+    margin-bottom: 10px;
+    animation: bounce 0.9s ease infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+  }
+  .levelup-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.4px;
+  }
+  .levelup-level {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .levelup-close {
+    background: linear-gradient(135deg, #ff9a76, #ff7f66);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    width: 100%;
+    box-shadow: 0 5px 14px rgba(255, 127, 102, 0.32);
+    cursor: pointer;
+  }
+  .levelup-close:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 7px rgba(255, 127, 102, 0.32);
   }
 </style>
 </head>
@@ -307,6 +624,27 @@ ansition: opacity 0.25s ease;
 <div id="screen-lessons" class="screen active">
   <div class="page-title">Уроки 📖</div>
   <div class="page-subtitle">Проверь свои знания английских слов</div>
+
+  <!-- Уровень / XP -->
+  <div class="level-bar">
+    <div class="level-head">
+      <div class="level-name">Уровень <b id="levelNum">1</b></div>
+      <div class="xp-counter" id="xpCounter">0 / 100 XP</div>
+    </div>
+    <div class="xp-track">
+      <div class="xp-fill" id="xpFill"></div>
+    </div>
+  </div>
+
+  <!-- Серия -->
+  <div class="streak-bar" id="streakBar">
+    <div class="streak-flame">🔥</div>
+    <div class="streak-info">
+      <div class="streak-count">Серия: <span id="streakCount">1</span> <span id="streakWord">день</span></div>
+      <div class="streak-sub" id="streakSub">Заходи каждый день, чтобы не потерять серию</div>
+    </div>
+    <div class="streak-dots" id="streakDots"></div>
+  </div>
 
   <div class="card">
     <div class="word-row">
@@ -319,7 +657,10 @@ ansition: opacity 0.25s ease;
     <div class="feedback" id="fb1"></div>
   </div>
 
-  <div class="card">
+  <div class="card"
+
+
+>
     <div class="word-row">
       <div class="word-badge">🐶</div>
       <div class="word">Dog</div>
@@ -336,9 +677,7 @@ ansition: opacity 0.25s ease;
       <div class="word">Book</div>
     </div>
     <div class="word-trans">Как переводится на русский?</div>
-
-
-<input type="text" id="q3" placeholder="Введи перевод...">
+    <input type="text" id="q3" placeholder="Введи перевод...">
     <button onclick="checkAnswer(3)">Проверить</button>
     <div class="feedback" id="fb3"></div>
   </div>
@@ -372,6 +711,53 @@ ansition: opacity 0.25s ease;
   </div>
 </div>
 
+<!-- Экран: Спринт -->
+<div id="screen-sprint" class="screen">
+  <div class="page-title">Спринт 60 секунд ⚡</div>
+  <div class="page-subtitle">Отвечай быстро и бей рекорд</div>
+
+  <!-- Стартовый экран -->
+  <div id="sprintStart">
+    <div class="sprint-result">
+      <div class="sprint-emoji" style="font-size:56px;line-height:1;margin-bottom:10px;">⚡</div>
+      <div class="label">Личный рекорд</div>
+      <div class="big" id="sprintBest">0</div>
+      <div class="record">Успей за 60 секунд ответить правильно на максимум слов</div>
+    </div>
+    <button onclick="startSprint()">Начать спринт</button>
+  </div>
+
+  <!-- Игровой экран -->
+  <div id="sprintGame" style="display:none;">
+    <div class="sprint-top">
+      <div class="sprint-timer" id="sprintTimer">60</div>
+      <div class="sprint-score">Очки: <b id="sprintScore">0</b></div>
+    </div>
+
+    <div class="sprint-word-card" id="sprintCard">
+      <div class="sprint-word" id="sprintWord">Hello</div>
+      <div class="sprint-hint">Выбери правильный перевод</div>
+    </div>
+
+    <div class="sprint-options" id="sprintOptions">
+      <button class="sprint-opt" id="opt0" onclick="sprintAnswer(0)"></button>
+      <button class="sprint-opt" id="opt1" onclick="sprintAnswer(1)"></button>
+      <button class="sprint-opt" id="opt2" onclick="sprintAnswer(2)"></button>
+      <button class="sprint-opt" id="opt3" onclick="sprintAnswer(3)"></button>
+    </div>
+  </div>
+
+  <!-- Экран результата -->
+  <div id="sprintEnd" style="display:none;">
+    <div class="sprint-result">
+      <div class="label">Результат</div>
+      <div class="big" id="sprintFinal">0</div>
+      <div class="record" id="sprintRecordLine">Личный рекорд: <span id="sprintRecordVal">0</span></div>
+    </div>
+    <button onclick="startSprint()">Сыграть ещё раз</button>
+  </div>
+</div>
+
 <!-- Навигация -->
 <div class="nav">
   <button class="nav-btn active" onclick="switchScreen('lessons', this)">
@@ -383,6 +769,22 @@ ansition: opacity 0.25s ease;
   <button class="nav-btn" onclick="switchScreen('translate', this)">
     <span class="icon">🌍</span> Переводчик
   </button>
+  <butt
+
+
+on class="nav-btn" onclick="switchScreen('sprint', this)">
+    <span class="icon">⚡</span> Спринт
+  </button>
+</div>
+
+<!-- Всплывающее поздравление -->
+<div class="levelup-overlay" id="levelupOverlay">
+  <div class="levelup-box">
+    <div class="levelup-emoji">🎉</div>
+    <div class="levelup-title">Новый уровень!</div>
+    <div class="levelup-level">Уровень <span id="levelupNum">2</span></div>
+    <button class="levelup-close" onclick="closeLevelUp()">Отлично!</button>
+  </div>
 </div>
 
 <script>
@@ -391,6 +793,8 @@ document.addEventListener('DOMContentLoaded', function () {
     Telegram.WebApp.ready();
     Telegram.WebApp.expand();
   }
+  initStreak();
+  initProgress();
 });
 
 function haptic(type) {
@@ -401,6 +805,185 @@ function haptic(type) {
   } catch (e) {}
 }
 
+/* ============================================================
+   ПРОГРЕСС / XP / УРОВНИ
+   ============================================================ */
+var PROGRESS_KEY = 'english_mini_app_progress';
+var XP_PER_LEVEL = 100;
+var XP_PER_CORRECT = 20;
+
+var progressState = { level: 1, xp: 0 };
+
+function loadProgress() {
+  try {
+    var raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressState));
+  } catch (e) {}
+}
+
+function initProgress() {
+  var saved = loadProgress();
+  if (saved && typeof saved.level === 'number' && typeof saved.xp === 'number') {
+    progressState.level = saved.level;
+    progressState.xp = saved.xp;
+  } else {
+    progressState = { level: 1, xp: 0 };
+    saveProgress();
+  }
+  renderProgress();
+}
+
+function renderProgress() {
+  var levelEl = document.getElementById('levelNum');
+  var xpEl = document.getElementById('xpCounter');
+  var fillEl = document.getElementById('xpFill');
+  if (!levelEl || !xpEl || !fillEl) return;
+
+  levelEl.textContent = progressState.level;
+  xpEl.textContent = progressState.xp + ' / ' + XP_PER_LEVEL + ' XP';
+  var pct = Math.min(100, (progressState.xp / XP_PER_LEVEL) * 100);
+  fillEl.style.width = pct + '%';
+}
+
+function addXP(amount) {
+  progressState.xp += amount;
+
+  var leveledUp = false;
+  while (progressState.xp >= XP_PER_LEVEL) {
+    progressState.xp -= XP_PER_LEVEL;
+    progressState.level += 1;
+    leveledUp = true;
+  }
+
+  saveProgress();
+  renderProgress();
+
+  if (leveledUp) {
+    haptic('rigid');
+    showLevelUp(progressState.level);
+  }
+}
+
+function showLevelUp(level) {
+  var overlay = document.getElementById('levelupOverlay');
+  var numEl = document.getElementById('levelupNum');
+  if (numEl) numEl.textContent = level;
+  if (overlay) overlay.classList.add('show');
+}
+
+function closeLevelUp() {
+  var overlay = document.getElementById('levelupOverlay');
+  if (overlay) overlay.classList.remove('show');
+  haptic('light');
+}
+
+/* ============================================================
+   СЕРИЯ (STREAK)
+   ============================================================ */
+var STREAK_KEY = 'english_mini_app_streak';
+
+function loadStreak() {
+  try {
+    var raw = localStorage.getItem(STREAK_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveStreak(data) {
+  try {
+    localStorage.setItem(STREAK_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+function initStreak() {
+  var now = Date.now();
+  var data = loadStreak();
+  var bumped = false;
+
+  if (!data) {
+    data = { count: 1, lastVisit: now };
+    bumped = true;
+  } else {
+    var diff = now - data.lastVisit;
+    var dayMs = 24 * 60 * 60 * 1000;
+
+    if (diff >= dayMs) {
+      data.count += 1;
+      data.lastVisit = now;
+      bumped = true;
+    }
+  }
+
+  saveStreak(data);
+  renderStreak(data, bumped);
+}
+
+function renderStreak(data, bumped) {
+  var countEl = document.getElementById('streakCount'
+
+
+);
+  var wordEl = document.getElementById('streakWord');
+  var subEl = document.getElementById('streakSub');
+  var dotsEl = document.getElementById('streakDots');
+  var barEl = document.getElementById('streakBar');
+
+  if (!countEl) return;
+
+  countEl.textContent = data.count;
+  wordEl.textContent = pluralDays(data.count);
+
+  var dayMs = 24 * 60 * 60 * 1000;
+  var left = dayMs - (Date.now() - data.lastVisit);
+  if (left <= 0) {
+    subEl.textContent = 'Серия обновится при следующем заходе';
+  } else {
+    var hours = Math.floor(left / (60 * 60 * 1000));
+    var mins = Math.floor((left % (60 * 60 * 1000)) / (60 * 1000));
+    subEl.textContent = 'Следующее повышение через ' + hours + ' ч ' + mins + ' мин';
+  }
+
+  dotsEl.innerHTML = '';
+  var maxDots = 7;
+  var filled = Math.min(data.count, maxDots);
+  for (var i = 0; i < maxDots; i++) {
+    var dot = document.createElement('div');
+    dot.className = 'streak-dot' + (i < filled ? ' filled' : '');
+    dotsEl.appendChild(dot);
+  }
+
+  if (bumped) {
+    barEl.classList.add('bump');
+    setTimeout(function () {
+      barEl.classList.remove('bump');
+    }, 600);
+    haptic('light');
+  }
+}
+
+function pluralDays(n) {
+  var mod10 = n % 10;
+  var mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return 'день';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'дня';
+  return 'дней';
+}
+
+/* ============================================================
+   НАВИГАЦИЯ
+   ============================================================ */
 function switchScreen(name, btn) {
   document.querySelectorAll('.screen').forEach(function (s) {
     s.classList.remove('active');
@@ -411,24 +994,34 @@ function switchScreen(name, btn) {
   });
   if (btn) btn.classList.add('active');
   haptic('light');
+
+  if (name !== 'sprint' && sprintRunning) {
+    stopSprint();
+  }
 }
 
+/* ============================================================
+   УРОКИ
+   ============================================================ */
 var answers = { 1: 'яблоко', 2: 'собака', 3: 'книга' };
 
 function checkAnswer(n) {
   var input = document.getElementById('q' + n);
   var fb = document.getElementById('fb' + n);
   var val = input.value.trim().toLowerCase();
+
   if (!val) {
     fb.textContent = 'Введи ответ 😊';
     fb.className = 'feedback err';
     haptic('rigid');
     return;
   }
+
   if (val === answers[n]) {
-    fb.textContent = '✅ Правильно! Молодец!';
+    fb.textContent = '✅ Правильно! +' + XP_PER_CORRECT + ' XP';
     fb.className = 'feedback ok';
     haptic('light');
+    addXP(XP_PER_CORRECT);
   } else {
     fb.textContent = '❌ Неверно. Правильно: ' + answers[n];
     fb.className = 'feedback err';
@@ -436,6 +1029,9 @@ function checkAnswer(n) {
   }
 }
 
+/* ============================================================
+   ЧАТ
+   ============================================================ */
 function sendMessage() {
   var input = document.getElementById('chatInput');
   var text = input.value.trim();
@@ -466,13 +1062,17 @@ function getBotReply(text) {
   }
   if (t.indexOf('apple') !== -1) return 'Apple — это «яблоко» 🍎';
   if (t.indexOf('dog') !== -1) return 'Dog — это «собака» 🐶';
+  if (t.indexOf('book') !== -1) return 'Book — это «книга» 📖';
+  if (t.indexOf('?') !== -1) return 'Хороший вопрос! Попр
 
 
-if (t.indexOf('book') !== -1) return 'Book — это «книга» 📖';
-  if (t.indexOf('?') !== -1) return 'Хороший вопрос! Попробуй спросить перевод слова на вкладке «Переводчик» 🌍';
+обуй спросить перевод слова на вкладке «Переводчик» 🌍';
   return 'Отличная практика! Продолжай в том же духе 💪';
 }
 
+/* ============================================================
+   ПЕРЕВОДЧИК
+   ============================================================ */
 var dictionary = {
   hello: 'привет',
   apple: 'яблоко',
@@ -515,6 +1115,227 @@ function translateWord() {
     res.className = 'result-box';
   }
 }
+
+/* ============================================================
+   СПРИНТ 60 СЕКУНД
+   ============================================================ */
+var SPRINT_BEST_KEY = 'english_mini_app_sprint_best';
+
+var sprintWords = [
+  { en: 'Hello', ru: 'привет' },
+  { en: 'Apple', ru: 'яблоко' },
+  { en: 'Dog', ru: 'собака' },
+  { en: 'Book', ru: 'книга' },
+  { en: 'Cat', ru: 'кошка' },
+  { en: 'Water', ru: 'вода' },
+  { en: 'Love', ru: 'любовь' },
+  { en: 'Friend', ru: 'друг' },
+  { en: 'School', ru: 'школа' },
+  { en: 'House', ru: 'дом' },
+  { en: 'Car', ru: 'машина' },
+  { en: 'Sun', ru: 'солнце' },
+  { en: 'Moon', ru: 'луна' },
+  { en: 'Tree', ru: 'дерево' },
+  { en: 'Flower', ru: 'цветок' },
+  { en: 'Night', ru: 'ночь' },
+  { en: 'Day', ru: 'день' },
+  { en: 'Happy', ru: 'счастливый' },
+  { en: 'Smile', ru: 'улыбка' },
+  { en: 'Dream', ru: 'мечта' },
+  { en: 'Money', ru: 'деньги' },
+  { en: 'Time', ru: 'время' },
+  { en: 'Food', ru: 'еда' },
+  { en: 'Music', ru: 'музыка' },
+  { en: 'City', ru: 'город' },
+  { en: 'Chill', ru: 'расслабляться' },
+  { en: 'Vibe', ru: 'атмосфера' },
+  { en: 'Lit', ru: 'крутой / классный' },
+  { en: 'Flex', ru: 'хвастаться' },
+  { en: 'Crush', ru: 'влюблённость' }
+];
+
+var sprintRunning = false;
+var sprintTimer = null;
+var sprintTimeLeft = 60;
+var sprintScore = 0;
+var sprintCurrent = null;
+
+function getSprintBest() {
+  try {
+    var raw = localStorage.getItem(SPRINT_BEST_KEY);
+    if (!raw) return 0;
+    var v = parseInt(raw, 10);
+    return isNaN(v) ? 0 : v;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function setSprintBest(v) {
+  try {
+    localStorage.setItem(SPRINT_BEST_KEY, String(v));
+  } catch (e) {}
+}
+
+function showSprintView(view) {
+  var startEl = document.getElementById('sprintStart');
+  var gameEl = document.getElementById('sprintGame');
+  var endEl = document.getElementById('sprintEnd');
+
+  startEl.style.display = 'none';
+  gameEl.style.display = 'none';
+  endEl.style.display = 'none';
+
+  if (view === 'start') startEl.style.display = 'block';
+  else if (view === 'game') gameEl.style.display = 'block';
+  else if (view === 'end') endEl.style.display = 'block';
+}
+
+function refreshSprintBest() {
+  var best = getSprintBest();
+  var bestEl = document.getElementById('sprintBest');
+  if (bestEl) bestEl.textContent = best;
+}
+
+function startSprint() {
+  sprintRunning = true;
+  sprintTimeLeft = 60;
+  sprintScore = 0;
+
+  document.getElementById('sprintScore').textContent = '0';
+  var timerEl = document.getElementById('sprintTimer');
+  timerEl.textContent = '60';
+  timerEl.classList.remove('warn');
+
+  showSprintView('game');
+
+  nextSprintWord();
+
+  if (sprintTimer) clearInterval(sprintTimer);
+  sprintTimer = setInterval(function () {
+    sprintTimeLeft -= 1;
+    var tEl = document.getElementById('sprintTimer');
+
+
+if (!tEl) return;
+    tEl.textContent = sprintTimeLeft;
+    if (sprintTimeLeft <= 10) {
+      tEl.classList.add('warn');
+    }
+    if (sprintTimeLeft <= 0) {
+      endSprint();
+    }
+  }, 1000);
+
+  haptic('light');
+}
+
+function stopSprint() {
+  sprintRunning = false;
+  if (sprintTimer) {
+    clearInterval(sprintTimer);
+    sprintTimer = null;
+  }
+}
+
+function endSprint() {
+  stopSprint();
+
+  var best = getSprintBest();
+  if (sprintScore > best) {
+    best = sprintScore;
+    setSprintBest(best);
+    haptic('rigid');
+  } else {
+    haptic('light');
+  }
+
+  document.getElementById('sprintFinal').textContent = sprintScore;
+  document.getElementById('sprintRecordVal').textContent = best;
+
+  showSprintView('end');
+}
+
+function nextSprintWord() {
+  if (!sprintRunning) return;
+
+  // Выбираем случайное слово
+  var idx = Math.floor(Math.random() * sprintWords.length);
+  sprintCurrent = sprintWords[idx];
+
+  // 3 неправильных варианта
+  var wrongs = [];
+  var guard = 0;
+  while (wrongs.length < 3 && guard < 100) {
+    guard++;
+    var wi = Math.floor(Math.random() * sprintWords.length);
+    if (wi === idx) continue;
+    var w = sprintWords[wi].ru;
+    if (wrongs.indexOf(w) !== -1) continue;
+    if (w === sprintCurrent.ru) continue;
+    wrongs.push(w);
+  }
+
+  var options = [sprintCurrent.ru].concat(wrongs);
+  // Перемешиваем
+  for (var i = options.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = options[i];
+    options[i] = options[j];
+    options[j] = tmp;
+  }
+
+  document.getElementById('sprintWord').textContent = sprintCurrent.en;
+
+  for (var k = 0; k < 4; k++) {
+    var btn = document.getElementById('opt' + k);
+    btn.textContent = options[k];
+    btn.className = 'sprint-opt';
+    btn.disabled = false;
+  }
+}
+
+function sprintAnswer(k) {
+  if (!sprintRunning || !sprintCurrent) return;
+
+  var btn = document.getElementById('opt' + k);
+  var card = document.getElementById('sprintCard');
+  var chosen = btn.textContent;
+
+  // Блокируем кнопки на мгновение
+  for (var i = 0; i < 4; i++) {
+    document.getElementById('opt' + i).disabled = true;
+  }
+
+  if (chosen === sprintCurrent.ru) {
+    sprintScore += 10;
+    document.getElementById('sprintScore').textContent = sprintScore;
+    card.classList.add('flash-ok');
+    haptic('light');
+
+    setTimeout(function () {
+      card.classList.remove('flash-ok');
+      if (sprintRunning) nextSprintWord();
+    }, 180);
+  } else {
+    sprintScore = Math.max(0, sprintScore - 5);
+    document.getElementById('sprintScore').textContent = sprintScore;
+    card.classList.add('flash-err');
+    btn.classList.add('wrong');
+    haptic('rigid');
+
+    setTimeout(function () {
+      card.classList.remove('flash-err');
+      if (sprintRunning) nextSprintWord();
+    }, 320);
+  }
+}
+
+/* Обновляем рекорд на стартовом экране при загрузке */
+document.addEventListener('DOMContentLoaded', function () {
+  refreshSprintBest();
+});
+
 </script>
 </body>
 </html>
